@@ -1,0 +1,25 @@
+:root {
+	--bg: #3b63d1;
+	--surface: #d4e1f7;
+	--navy: #0b0b60;
+	--row: rgba(11, 11, 96, 0.25);
+	--text: #ffffff;
+	--text-muted: #e6edfb;
+}
+
+html,
+body {
+	background: var(--bg);
+	color: var(--text);
+	margin: 0;
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}

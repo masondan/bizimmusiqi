@@ -92,7 +92,7 @@ Playlist selection, search and favourites filtering combine as applicable. Favou
 
 Place in `src/lib/icons/`. Use the owner-supplied icons where applicable, including:
 
-`icon-chevron-down.svg`, `icon-skip-back.svg`, `icon-search.svg`, `icon-skip-forward.svg`, `icon-heart-line.svg`, `icon-shuffle.svg`, `icon-heart-fill.svg`, `icon-equalizer.svg`, `icon-play.svg`, `icon-close.svg`, `icon-pause.svg`, `icon-sort.svg`, `icon-playlist-all.svg`, `icon-playlist-lately.svg`, `icon-playlist-piano.svg`, `icon-playlist-classical.svg`
+`icon-chevron-down.svg`, `icon-skip-back.svg`, `icon-search.svg`, `icon-skip-forward.svg`, `icon-heart-line.svg`, `icon-shuffle.svg`, `icon-heart-fill.svg`, `icon-play.svg`, `icon-close.svg`, `icon-pause.svg`, `icon-sort.svg`, `icon-playlist-all.svg`, `icon-playlist-lately.svg`, `icon-playlist-piano.svg`, `icon-playlist-classical.svg`
 
 - Build one `Icon.svelte` that imports these with `?raw` and renders them inline so they inherit `currentColor`. If the SVGs have hard-coded black fills, normalise them to `currentColor` once.
 - Use `icon-sort.svg` for the sort dropdown button (not the old sliders/equalizer glyph).
