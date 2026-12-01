@@ -1,5 +1,31 @@
 # Project Handoff: Bizim Musiqi (SvelteKit PWA)
 
+## 0. Status and checkpoints (read this first)
+
+**Current status (as of 2026-12-01):**
+
+- GitHub repo created and pushed: [`masondan/bizimmusiqi`](https://github.com/masondan/bizimmusiqi)
+- YouTube Data API v3 key stored as the GitHub repository secret `YOUTUBE_API_KEY`
+- The three playlist IDs have been supplied by the owner (see below) and still need to be added to `scripts/config.json` once that file is created
+- No app code has been written yet; only this handoff doc, `.gitignore`, and the owner-supplied icons/mockup are in the repo
+
+**Playlist IDs (public/unlisted, ready to use):**
+
+| Playlist | ID |
+| --- | --- |
+| Have I Told You Lately | `PL4kmMSdcHhA-qYroggLsBJmugL9wf9Qnp` |
+| Piano Perfection | `PL4kmMSdcHhA9h3Vz6JNyBQZo_hTMb1q1Z` |
+| We 💙 Classical | `PL4kmMSdcHhA-vaobKp7JH9t373pCa6wld` |
+
+**Checkpoints** (matches the build order in section 12):
+
+- [ ] **Checkpoint 1 — Player spike:** minimal page with a few hard-coded video IDs, deployed to Cloudflare Pages, verified on both users' real phones (tap-to-play, autoplay to next, non-embeddable error handling, screen-locked behaviour). **← Next step, not started.**
+- [ ] **Checkpoint 2 — Sync script:** `scripts/sync.js` run against the three real playlist IDs above; `tracks.json` reviewed for bad artist/title parsing, overrides added as needed.
+- [ ] **Checkpoint 3 — UI:** full layout, search, playlist selector, sort, favourites, queue, built against the real synced data.
+- [ ] **Checkpoint 4 — PWA polish:** manifest, icons, service worker, install tested on iOS and Android.
+
+**For a new agent:** start at Checkpoint 1. The repo and API key are ready; nothing else has been built yet. Use the playlist IDs above when they're needed (config file, sync script, testing).
+
 ## 1. Goal
 
 Replace the *Bizim Musiqi* Google Site (<https://sites.google.com/view/bizimmusiqi/home>) with a minimalist, fast, mobile-first PWA shared by two people. Content comes from three existing YouTube playlists. Everything is static: no backend, no accounts.
