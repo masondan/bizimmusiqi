@@ -113,9 +113,11 @@ async function fetchVideoStatuses(videoIds) {
  */
 function cleanTitle(rawTitle) {
 	let title = rawTitle.trim();
-	// Repeatedly strip trailing bracketed segments that look like noise.
+	// Repeatedly strip trailing bracketed noise segments, tolerating trailing
+	// decorative characters (emoji, musical notes, stray punctuation) after the
+	// closing bracket.
 	const noisePattern =
-		/[\s]*[([][^()[\]]*?(official|lyrics|audio|video|music video|hd|4k|visualizer)[^()[\]]*?[)\]]\s*$/i;
+		/[\s]*[([][^()[\]]*?(official|lyrics|audio|video|music video|hd|4k|visualizer)[^()[\]]*?[)\]][\s\p{Emoji_Presentation}\p{S}\p{P}]*$/iu;
 
 	let prev;
 	do {
