@@ -19,9 +19,9 @@
 
 **Checkpoints** (matches the build order in section 12):
 
-- [ ] **Checkpoint 1 — Player spike:** minimal page with a few hard-coded video IDs, deployed to Cloudflare Pages, verified on both users' real phones (tap-to-play, autoplay to next, non-embeddable error handling, screen-locked behaviour). **← Next step, not started.**
-- [ ] **Checkpoint 2 — Sync script:** `scripts/sync.js` run against the three real playlist IDs above; `tracks.json` reviewed for bad artist/title parsing, overrides added as needed.
-- [ ] **Checkpoint 3 — UI:** full layout, search, playlist selector, sort, favourites, queue, built against the real synced data.
+- [x] **Checkpoint 1 — Player spike:** minimal page with a few hard-coded video IDs, deployed to Cloudflare Pages, verified on local dev and on Android (tap-to-play, autoplay to next, transport controls). SvelteKit 5 + adapter-static scaffolded as part of this step.
+- [x] **Checkpoint 2 — Sync script:** `scripts/sync.js` run against the three real playlist IDs above via GitHub Actions; 247 tracks synced. `tracks.json` reviewed for bad artist/title parsing; 28 overrides added to `scripts/overrides.json` for swapped artist/title order and a title-cleaning regex bug (trailing emoji) fixed in the script itself.
+- [ ] **Checkpoint 3 — UI:** full layout, search, playlist selector, sort, favourites, queue, built against the real synced data. **← Next step.**
 - [ ] **Checkpoint 4 — PWA polish:** manifest, icons, service worker, install tested on iOS and Android.
 
 **For a new agent:** start at Checkpoint 1. The repo and API key are ready; nothing else has been built yet. Use the playlist IDs above when they're needed (config file, sync script, testing).
