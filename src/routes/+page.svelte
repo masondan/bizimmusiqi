@@ -7,6 +7,11 @@
 </script>
 
 <Header />
+
+{#if !player.current}
+	<img class="hero" src="/bizim-ballet.png" alt="Bizim Musiqi" />
+{/if}
+
 <Stage />
 <div class="page-content" class:has-transport={player.current}>
 	<FilterStrip />
@@ -14,6 +19,13 @@
 </div>
 
 <style>
+	.hero {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
 	.page-content.has-transport {
 		padding-bottom: 76px;
 	}

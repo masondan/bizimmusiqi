@@ -7,8 +7,13 @@
 	let sortMenuOpen = $state(false);
 	/** @type {HTMLDivElement | undefined} */
 	let sortEl = $state();
+	let menuPos = $state({ top: 0, left: 0 });
 
 	function toggleSortMenu() {
+		if (!sortMenuOpen && sortEl) {
+			const rect = sortEl.getBoundingClientRect();
+			menuPos = { top: rect.bottom + 6, left: rect.left };
+		}
 		sortMenuOpen = !sortMenuOpen;
 	}
 
@@ -25,6 +30,10 @@
 		}
 	}
 
+	function handleWindowScroll() {
+		if (sortMenuOpen) sortMenuOpen = false;
+	}
+
 	function playAll() {
 		player.playQueue(library.visibleTracks, 0);
 	}
@@ -34,7 +43,7 @@
 	}
 </script>
 
-<svelte:window onclick={handleWindowClick} />
+<svelte:window onclick={handleWindowClick} onscroll={handleWindowScroll} />
 
 <div class="filter-strip">
 	<span class="count">{library.visibleTracks.length} tracks</span>
@@ -47,7 +56,7 @@
 		</button>
 
 		{#if sortMenuOpen}
-			<div class="menu">
+			<div class="menu" style="top: {menuPos.top}px; left: {menuPos.left}px;">
 				{#each SORT_OPTIONS as option (option.id)}
 					<button
 						class="menu-item"
@@ -113,16 +122,14 @@
 	}
 
 	.menu {
-		position: absolute;
-		top: calc(100% + 0.4rem);
-		left: 0;
+		position: fixed;
 		min-width: 170px;
 		background: var(--surface);
 		color: var(--navy);
 		border-radius: 10px;
 		box-shadow: 0 8px 24px rgba(11, 11, 96, 0.35);
 		overflow: hidden;
-		z-index: 40;
+		z-index: 100;
 	}
 
 	.menu-item {
