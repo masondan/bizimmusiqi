@@ -44,14 +44,14 @@
 				disabled={!player.hasPrevious}
 				onclick={() => player.previous()}
 			>
-				<Icon name="icon-skip-back" size={20} />
+				<Icon name="icon-skip-back" size={30} />
 			</button>
 			<button
 				class="transport-btn play"
 				aria-label={player.isPlaying ? 'Pause' : 'Play'}
 				onclick={() => player.togglePlayPause()}
 			>
-				<Icon name={player.isPlaying ? 'icon-pause' : 'icon-play'} size={22} />
+				<Icon name={player.isPlaying ? 'icon-pause' : 'icon-play'} size={26} />
 			</button>
 			<button
 				class="transport-btn"
@@ -59,7 +59,7 @@
 				disabled={!player.hasNext}
 				onclick={() => player.next()}
 			>
-				<Icon name="icon-skip-forward" size={20} />
+				<Icon name="icon-skip-forward" size={30} />
 			</button>
 		</div>
 
@@ -150,7 +150,7 @@
 	.controls {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0;
 		flex-shrink: 0;
 	}
 
@@ -158,8 +158,8 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 36px;
-		height: 36px;
+		width: 46px;
+		height: 46px;
 		padding: 0;
 		background: transparent;
 		color: var(--text);
@@ -172,8 +172,9 @@
 	}
 
 	.transport-btn.play {
-		width: 42px;
-		height: 42px;
+		width: 38px;
+		height: 38px;
+		margin: 0 -4px;
 		background: var(--text);
 		color: var(--navy);
 	}
