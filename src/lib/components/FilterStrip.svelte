@@ -26,13 +26,11 @@
 	}
 
 	function playAll() {
-		const list = library.visibleTracks;
-		if (list.length) player.play(list[0]);
+		player.playQueue(library.visibleTracks, 0);
 	}
 
 	function playShuffled() {
-		const list = shuffle(library.visibleTracks);
-		if (list.length) player.play(list[0]);
+		player.playQueue(shuffle(library.visibleTracks), 0);
 	}
 </script>
 

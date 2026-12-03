@@ -10,14 +10,21 @@
 		event.stopPropagation();
 		library.toggleFavourite(id);
 	}
+
+	/** Tapping a row snapshots the currently visible list as the queue and
+	 * starts playback at that row (handoff section 7). */
+	/** @param {number} index */
+	function handleRowClick(index) {
+		player.playQueue(tracks, index);
+	}
 </script>
 
 <ul class="track-list">
-	{#each tracks as track (track.id)}
+	{#each tracks as track, index (track.id)}
 		{@const isActive = player.current?.id === track.id}
 		{@const isFavourite = library.isFavourite(track.id)}
 		<li>
-			<button class="row" class:active={isActive} onclick={() => player.play(track)}>
+			<button class="row" class:active={isActive} onclick={() => handleRowClick(index)}>
 				<span class="thumb-wrap">
 					{#if isActive}
 						<span class="equaliser" aria-hidden="true">

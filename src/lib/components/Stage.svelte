@@ -18,12 +18,31 @@
 <div class="stage-wrap" class:is-active={player.current}>
 	<div class="stage">
 		<div id="yt-player"></div>
+
+		{#if player.error}
+			<div class="error-banner">
+				<span class="error-message">{player.error.message}</span>
+				<a
+					class="error-link"
+					href={player.error.youtubeUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Open on YouTube
+				</a>
+			</div>
+		{/if}
 	</div>
 
 	{#if player.current}
 		<div class="transport">
 			<div class="controls">
-				<button class="transport-btn" aria-label="Previous" disabled>
+				<button
+					class="transport-btn"
+					aria-label="Previous"
+					disabled={!player.hasPrevious}
+					onclick={() => player.previous()}
+				>
 					<Icon name="icon-skip-back" size={20} />
 				</button>
 				<button
@@ -33,7 +52,12 @@
 				>
 					<Icon name={player.isPlaying ? 'icon-pause' : 'icon-play'} size={22} />
 				</button>
-				<button class="transport-btn" aria-label="Next" disabled>
+				<button
+					class="transport-btn"
+					aria-label="Next"
+					disabled={!player.hasNext}
+					onclick={() => player.next()}
+				>
 					<Icon name="icon-skip-forward" size={20} />
 				</button>
 			</div>
@@ -69,6 +93,7 @@
 	}
 
 	.stage {
+		position: relative;
 		width: 100%;
 		aspect-ratio: 16 / 9;
 		background: #000;
@@ -79,6 +104,31 @@
 		height: 100%;
 		display: block;
 		border: none;
+	}
+
+	.error-banner {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		padding: 1rem;
+		background: rgba(11, 11, 96, 0.9);
+		color: var(--text);
+		text-align: center;
+	}
+
+	.error-message {
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+
+	.error-link {
+		color: var(--text);
+		text-decoration: underline;
+		font-size: 0.85rem;
 	}
 
 	.transport {
