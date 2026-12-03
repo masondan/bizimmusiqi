@@ -1,4 +1,2 @@
 User-agent: *
-Disallow: /
-
-# Meta robots tag also set to noindex, nofollow
+Disallow:
