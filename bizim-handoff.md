@@ -2,12 +2,12 @@
 
 ## 0. Status and checkpoints (read this first)
 
-**Current status (as of 2026-12-01):**
+**Current status (as of 2026-12-03):**
 
 - GitHub repo created and pushed: [`masondan/bizimmusiqi`](https://github.com/masondan/bizimmusiqi)
 - YouTube Data API v3 key stored as the GitHub repository secret `YOUTUBE_API_KEY`
-- The three playlist IDs have been supplied by the owner (see below) and still need to be added to `scripts/config.json` once that file is created
-- No app code has been written yet; only this handoff doc, `.gitignore`, and the owner-supplied icons/mockup are in the repo
+- Checkpoints 1 and 2 complete: player spike deployed and verified; sync script running daily with 247 tracks synced
+- Ready to begin Checkpoint 3 (UI) in three staged phases for iterative review and testing
 
 **Playlist IDs (public/unlisted, ready to use):**
 
@@ -21,10 +21,13 @@
 
 - [x] **Checkpoint 1 — Player spike:** minimal page with a few hard-coded video IDs, deployed to Cloudflare Pages, verified on local dev and on Android (tap-to-play, autoplay to next, transport controls). SvelteKit 5 + adapter-static scaffolded as part of this step.
 - [x] **Checkpoint 2 — Sync script:** `scripts/sync.js` run against the three real playlist IDs above via GitHub Actions; 247 tracks synced. `tracks.json` reviewed for bad artist/title parsing; 28 overrides added to `scripts/overrides.json` for swapped artist/title order and a title-cleaning regex bug (trailing emoji) fixed in the script itself.
-- [ ] **Checkpoint 3 — UI:** full layout, search, playlist selector, sort, favourites, queue, built against the real synced data. **← Next step.**
+- [ ] **Checkpoint 3 — UI (in three phases):** full layout, search, playlist selector, sort, favourites, queue, built against the real synced data. **← Next step.**
+  - [ ] **Phase 1:** Layout skeleton + Header + Stage + FilterStrip + TrackList (read-only). Playlist selector and sort dropdowns wired. No search, no queue, no favourites. Goal: verify layout, scrolling, player integration, and styling on real data.
+  - [ ] **Phase 2:** Search + Favourites (heart toggle, localStorage, filter as "Favourites" playlist). Goal: verify search feels responsive, favourites persist across sessions.
+  - [ ] **Phase 3:** Queue logic, autoplay, error handling, final polish. Goal: verify full playback loop end-to-end.
 - [ ] **Checkpoint 4 — PWA polish:** manifest, icons, service worker, install tested on iOS and Android.
 
-**For a new agent:** start at Checkpoint 1. The repo and API key are ready; nothing else has been built yet. Use the playlist IDs above when they're needed (config file, sync script, testing).
+**For a new agent starting Checkpoint 3 Phase 1:** The sync is complete with 247 real tracks in `src/lib/tracks.json`. Icons are in `src/lib/icons/`. Build the layout and components top-to-bottom: Header, Stage, FilterStrip, TrackList. Wire up playlist selector and sort dropdowns. Test on real devices after each phase.
 
 ## 1. Goal
 
@@ -222,9 +225,12 @@ bizimmusiqi/
 
 ## 12. Build order
 
-1. **Player spike first.** One minimal page, deployed to Cloudflare Pages, with a few hard-coded video IDs. Verify on both users' real phones: tap-to-play, autoplay to the next track, a non-embeddable video erroring cleanly, and behaviour with the screen locked.
-2. **Sync script** against the three real playlists. Review the generated `tracks.json` for bad artist/title parsing and add overrides.
-3. **UI** on that real data (not sample data): layout, search, pills, sort, favourites, queue.
+1. **Player spike first.** One minimal page, deployed to Cloudflare Pages, with a few hard-coded video IDs. Verify on both users' real phones: tap-to-play, autoplay to the next track, a non-embeddable video erroring cleanly, and behaviour with the screen locked. ✅ Done.
+2. **Sync script** against the three real playlists. Review the generated `tracks.json` for bad artist/title parsing and add overrides. ✅ Done (247 tracks, 28 overrides).
+3. **UI** on that real data (in three phases):
+   - **Phase 1:** Layout skeleton + Header + Stage + FilterStrip + TrackList (read-only). Wire playlist selector and sort dropdowns. Test layout and scrolling.
+   - **Phase 2:** Search box + Favourites (heart toggle, localStorage, filter as a playlist). Test filtering and persistence.
+   - **Phase 3:** Queue logic + autoplay + error handling. Test full playback end-to-end.
 4. **PWA polish:** manifest, icons, service worker, install test on iOS and Android.
 
 ## 13. Prerequisites from the owner
