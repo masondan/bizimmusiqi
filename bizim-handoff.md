@@ -1,4 +1,4 @@
-# Project Handoff: Bizim Musiqi (SvelteKit PWA)
+layout# Project Handoff: Bizim Musiqi (SvelteKit PWA)
 
 ## 0. Status and checkpoints (read this first)
 
@@ -10,7 +10,8 @@
 - Checkpoint 3 Phase 1 complete: layout skeleton, Header, Stage, FilterStrip, TrackList built and tested on real data. Playlist selector and sort dropdowns wired and working.
 - Checkpoint 3 Phase 2 implemented: search (expanding header field, `fold()` helper for diacritic/case-insensitive match on title+artist), favourites (heart toggle on each row, persisted to `localStorage` under `bizim_favourites`, `Favourites` added as a playlist/filter option in the selector). Build verified green and manually tested.
 - Checkpoint 3 Phase 3 implemented in `src/lib/player.svelte.js`: tapping a row, `Play All` and `Shuffle` all call `player.playQueue(tracks, startIndex)`, which snapshots the currently visible (filtered/sorted) list as the live queue — later filter/search/sort changes no longer affect it. On `ENDED`, the player auto-advances to the next queued track and stops cleanly at the end of the queue. Previous/next transport buttons in `Stage.svelte` are wired and disabled at the queue edges. On a player error, a banner overlays the stage with a message and an **Open on YouTube** link, and auto-skips to the next track after ~2 seconds (`dismissError()` also lets it be cleared early, though no UI calls it yet). Build verified green. **Needs manual device testing** (full playback loop, autoplay, forced error e.g. a non-embeddable video, prev/next at queue edges) before marking complete.
-- Ready to test Checkpoint 3 Phase 3, then move to Checkpoint 4 (PWA polish)
+- **Checkpoint 4 Phase 1 (Header polish):** Header background changed to `--bg` (cobalt `#3B63D1`, matching the track-count/sort/Play All/Shuffle bar). Playlist selector button now uses `--row` background with white text (matching Sort/Play All/Shuffle buttons). Search icon enlarged to 44×44px tap target with 22px icon. Logo replaced: `static/logo.svg` now contains an optimised vector trace of the ballet pointe shoes mark (6.5KB SVG, white fill for cobalt background, scales crisply). Build verified green.
+- Ready to test header on device, then continue Checkpoint 4 (PWA polish: manifest, icons, service worker, install test)
 
 **Playlist IDs (public/unlisted, ready to use):**
 
@@ -69,13 +70,13 @@ Replace the *Bizim Musiqi* Google Site (<https://sites.google.com/view/bizimmusi
 
 Top to bottom:
 
-1. **Sticky header** (`--surface`), one compact row that does not change layout when playback starts:
-   - Left: small logo mark (`static/logo.svg`, placeholder for now). No wordmark text.
-   - Right: compact playlist selector button and search icon.
-   - Playlist selector button shows the icon for the currently selected playlist and a short label (e.g. `All`, `Have I Told You`, `Piano`, `Classical`, `Favourites`), plus a chevron. Selecting a playlist changes the button identity.
-   - Tapping the selector opens a floating dropdown menu anchored beneath it, overlaying the content (never pushing/reflowing the page). Menu choices, with their full names and playlist icons: `All`, `Have I Told You Lately`, `Piano Perfection`, `We 💙 Classical`, `Favourites`. Highlight the selected item. Close the menu after selection or when tapping outside.
-   - Search is represented by an icon, not a permanently visible input. Tapping it expands a search field in-place temporarily; allow clearing the query and collapsing search again. Search does not change the permanent header structure.
-   - No gear icon or bottom navigation.
+1. **Sticky header** (`--bg` cobalt), one compact row that does not change layout when playback starts:
+    - Left: small logo mark (`static/logo.svg`, ballet pointe shoes vector). No wordmark text.
+    - Right: compact playlist selector button and search icon.
+    - Playlist selector button shows the icon for the currently selected playlist and a short label (e.g. `All`, `Have I Told You`, `Piano`, `Classical`, `Favourites`), plus a chevron. Selecting a playlist changes the button identity. Button uses `--row` background with white text, matching the Sort/Play All/Shuffle buttons.
+    - Tapping the selector opens a floating dropdown menu anchored beneath it, overlaying the content (never pushing/reflowing the page). Menu choices, with their full names and playlist icons: `All`, `Have I Told You Lately`, `Piano Perfection`, `We 💙 Classical`, `Favourites`. Highlight the selected item. Close the menu after selection or when tapping outside.
+    - Search is represented by an icon (22px, 44×44px tap target), not a permanently visible input. Tapping it expands a search field in-place temporarily; allow clearing the query and collapsing search again. Search does not change the permanent header structure.
+    - No gear icon or bottom navigation.
 2. **Stage (only while a track is loaded):** sticky 16:9 YouTube player directly under the header. When nothing has been played, the stage does not exist and the list moves up. No hero banner.
 3. **Slim transport bar** (`--navy`, only with the stage): previous, play/pause, next controls aligned left; now-playing title and `Added {month year}` aligned right in a two-line block. Right-align the track information. Keep the title more prominent than the date. Date format, e.g. `Added January 2026`.
 4. **Catalogue control bar** (beneath the stage/transport when present; otherwise directly below the header; scrolls with the page):
@@ -204,9 +205,9 @@ bizimmusiqi/
 │   ├── overrides.json
 │   └── sync.js
 ├── static/
-│   ├── logo.svg                      # placeholder (filled circle)
-│   ├── manifest.webmanifest
-│   └── (generated PWA icons, favicon)
+    │   ├── logo.svg                      # ballet pointe shoes vector (6.5KB, white fill)
+    │   ├── manifest.webmanifest
+    │   └── (generated PWA icons, favicon)
 └── src/
     ├── app.html
     ├── service-worker.js
@@ -241,4 +242,4 @@ bizimmusiqi/
 - A YouTube Data API v3 key, stored as the GitHub secret `YOUTUBE_API_KEY`
 - The three playlist IDs (all set to public or unlisted)
 - The 11 icon SVGs placed in `src/lib/icons/`
-- Later: the final logo SVG to replace `static/logo.svg`, then regenerate the PWA icons
+- ✅ Final logo (ballet pointe shoes) received, optimised, and deployed to `static/logo.svg`. PWA icons will be regenerated during Checkpoint 4 PWA polish.

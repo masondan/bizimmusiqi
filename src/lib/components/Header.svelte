@@ -89,8 +89,8 @@
 				{/if}
 			</div>
 
-			<button class="icon-btn" aria-label="Search" onclick={openSearch}>
-				<Icon name="icon-search" size={20} />
+			<button class="icon-btn search-toggle" aria-label="Search" onclick={openSearch}>
+				<Icon name="icon-search" size={22} />
 			</button>
 		{/if}
 	</div>
@@ -107,8 +107,8 @@
 		gap: 0.5rem;
 		height: 52px;
 		padding: 0 0.75rem;
-		background: var(--surface);
-		color: var(--navy);
+		background: var(--bg);
+		color: var(--text);
 	}
 
 	.logo {
@@ -133,9 +133,9 @@
 		gap: 0.4rem;
 		width: 100%;
 		padding: 0.3rem 0.6rem;
-		background: rgba(11, 11, 96, 0.08);
+		background: var(--row);
 		border-radius: 999px;
-		color: var(--navy);
+		color: var(--text);
 	}
 
 	.search-field input {
@@ -144,12 +144,12 @@
 		border: none;
 		background: transparent;
 		font-size: 0.9rem;
-		color: var(--navy);
+		color: var(--text);
 		outline: none;
 	}
 
 	.search-field input::placeholder {
-		color: rgba(11, 11, 96, 0.5);
+		color: var(--text-muted);
 	}
 
 	.search-field .icon-btn {
@@ -166,9 +166,9 @@
 		align-items: center;
 		gap: 0.35rem;
 		padding: 0.4rem 0.6rem;
-		background: transparent;
-		color: var(--navy);
-		border: 1px solid var(--navy);
+		background: var(--row);
+		color: var(--text);
+		border: none;
 		border-radius: 999px;
 		font-size: 0.85rem;
 		font-weight: 600;
@@ -187,9 +187,14 @@
 		height: 36px;
 		padding: 0;
 		background: transparent;
-		color: var(--navy);
+		color: var(--text);
 		border: none;
 		border-radius: 50%;
+	}
+
+	.search-toggle {
+		width: 44px;
+		height: 44px;
 	}
 
 	.icon-btn:disabled {
