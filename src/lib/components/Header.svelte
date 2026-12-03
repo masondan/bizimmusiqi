@@ -5,6 +5,8 @@
 	let menuOpen = $state(false);
 	/** @type {HTMLDivElement | undefined} */
 	let selectorEl = $state();
+	/** @type {HTMLInputElement | undefined} */
+	let searchInputEl = $state();
 
 	function toggleMenu() {
 		menuOpen = !menuOpen;
@@ -16,6 +18,16 @@
 		menuOpen = false;
 	}
 
+	function openSearch() {
+		library.openSearch();
+		// Focus after the input mounts.
+		queueMicrotask(() => searchInputEl?.focus());
+	}
+
+	function closeSearch() {
+		library.closeSearch();
+	}
+
 	function handleWindowClick(/** @type {MouseEvent} */ event) {
 		if (!menuOpen) return;
 		if (selectorEl && event.target instanceof Node && !selectorEl.contains(event.target)) {
@@ -24,42 +36,63 @@
 	}
 
 	function handleKeydown(/** @type {KeyboardEvent} */ event) {
-		if (event.key === 'Escape') menuOpen = false;
+		if (event.key === 'Escape') {
+			menuOpen = false;
+			if (library.searchOpen) closeSearch();
+		}
 	}
 </script>
 
 <svelte:window onclick={handleWindowClick} onkeydown={handleKeydown} />
 
 <header class="header">
-	<img class="logo" src="/logo.svg" alt="Bizim Musiqi" width="28" height="28" />
+	{#if !library.searchOpen}
+		<img class="logo" src="/logo.svg" alt="Bizim Musiqi" width="28" height="28" />
+	{/if}
 
-	<div class="right">
-		<div class="selector" bind:this={selectorEl}>
-			<button class="selector-btn" onclick={toggleMenu} aria-expanded={menuOpen}>
-				<Icon name={library.selectedPlaylist.icon} size={18} />
-				<span class="selector-label">{library.selectedPlaylist.shortLabel}</span>
-				<Icon name="icon-chevron-down" size={16} />
+	<div class="right" class:searching={library.searchOpen}>
+		{#if library.searchOpen}
+			<div class="search-field">
+				<Icon name="icon-search" size={18} />
+				<input
+					bind:this={searchInputEl}
+					type="search"
+					placeholder="Search title or artist"
+					value={library.searchQuery}
+					oninput={(e) => library.setSearchQuery(e.currentTarget.value)}
+				/>
+				<button class="icon-btn" aria-label="Close search" onclick={closeSearch}>
+					<Icon name="icon-close" size={18} />
+				</button>
+			</div>
+		{:else}
+			<div class="selector" bind:this={selectorEl}>
+				<button class="selector-btn" onclick={toggleMenu} aria-expanded={menuOpen}>
+					<Icon name={library.selectedPlaylist.icon} size={18} />
+					<span class="selector-label">{library.selectedPlaylist.shortLabel}</span>
+					<Icon name="icon-chevron-down" size={16} />
+				</button>
+
+				{#if menuOpen}
+					<div class="menu">
+						{#each PLAYLISTS as playlist (playlist.id)}
+							<button
+								class="menu-item"
+								class:selected={playlist.id === library.selectedPlaylistId}
+								onclick={() => choosePlaylist(playlist.id)}
+							>
+								<Icon name={playlist.icon} size={18} />
+								<span>{playlist.title}</span>
+							</button>
+						{/each}
+					</div>
+				{/if}
+			</div>
+
+			<button class="icon-btn" aria-label="Search" onclick={openSearch}>
+				<Icon name="icon-search" size={20} />
 			</button>
-
-			{#if menuOpen}
-				<div class="menu">
-					{#each PLAYLISTS as playlist (playlist.id)}
-						<button
-							class="menu-item"
-							class:selected={playlist.id === library.selectedPlaylistId}
-							onclick={() => choosePlaylist(playlist.id)}
-						>
-							<Icon name={playlist.icon} size={18} />
-							<span>{playlist.title}</span>
-						</button>
-					{/each}
-				</div>
-			{/if}
-		</div>
-
-		<button class="icon-btn" aria-label="Search" disabled>
-			<Icon name="icon-search" size={20} />
-		</button>
+		{/if}
 	</div>
 </header>
 
@@ -87,6 +120,41 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
+	}
+
+	.right.searching {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.search-field {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		width: 100%;
+		padding: 0.3rem 0.6rem;
+		background: rgba(11, 11, 96, 0.08);
+		border-radius: 999px;
+		color: var(--navy);
+	}
+
+	.search-field input {
+		flex: 1;
+		min-width: 0;
+		border: none;
+		background: transparent;
+		font-size: 0.9rem;
+		color: var(--navy);
+		outline: none;
+	}
+
+	.search-field input::placeholder {
+		color: rgba(11, 11, 96, 0.5);
+	}
+
+	.search-field .icon-btn {
+		width: 28px;
+		height: 28px;
 	}
 
 	.selector {

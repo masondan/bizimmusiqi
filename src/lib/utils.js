@@ -35,3 +35,34 @@ export function formatAdded(iso) {
 export function thumbnailUrl(id) {
 	return `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 }
+
+// Letters NFD does not decompose into a base letter + combining mark, so they
+// survive the strip below unless mapped explicitly. Keys are lowercase since
+// `fold()` lowercases first (so İ → i̇ → i and Ə → ə → e are already handled
+// by the lowercase + strip steps, and don't need entries here).
+const FOLD_REPLACEMENTS = {
+	ı: 'i',
+	ə: 'e',
+	ß: 'ss',
+	ø: 'o',
+	ł: 'l'
+};
+
+/**
+ * Case- and diacritic-insensitive fold for search matching (handoff section
+ * 8). Lowercase, NFD-normalise, strip combining marks, then map the handful
+ * of letters NFD leaves intact. Apply to both the query and the track text.
+ * @param {string} input
+ * @returns {string}
+ */
+export function fold(input) {
+	if (!input) return '';
+	let folded = input
+		.toLowerCase()
+		.normalize('NFD')
+		.replace(/\p{M}/gu, '');
+	for (const [from, to] of Object.entries(FOLD_REPLACEMENTS)) {
+		folded = folded.split(from).join(to);
+	}
+	return folded;
+}

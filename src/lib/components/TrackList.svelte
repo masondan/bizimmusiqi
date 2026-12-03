@@ -4,11 +4,18 @@
 	import { player } from '../player.svelte.js';
 
 	const tracks = $derived(library.visibleTracks);
+
+	/** @param {MouseEvent} event @param {string} id */
+	function handleHeartClick(event, id) {
+		event.stopPropagation();
+		library.toggleFavourite(id);
+	}
 </script>
 
 <ul class="track-list">
 	{#each tracks as track (track.id)}
 		{@const isActive = player.current?.id === track.id}
+		{@const isFavourite = library.isFavourite(track.id)}
 		<li>
 			<button class="row" class:active={isActive} onclick={() => player.play(track)}>
 				<span class="thumb-wrap">
@@ -26,8 +33,21 @@
 					<span class="artist">{track.artist}</span>
 				</span>
 
-				<span class="heart" aria-hidden="true">
-					<Icon name="icon-heart-line" size={20} />
+				<span
+					class="heart"
+					class:is-favourite={isFavourite}
+					role="button"
+					tabindex="0"
+					aria-label={isFavourite ? 'Remove from favourites' : 'Add to favourites'}
+					onclick={(e) => handleHeartClick(e, track.id)}
+					onkeydown={(e) => {
+						if (e.key === 'Enter' || e.key === ' ') {
+							e.preventDefault();
+							handleHeartClick(e, track.id);
+						}
+					}}
+				>
+					<Icon name={isFavourite ? 'icon-heart-fill' : 'icon-heart-line'} size={20} />
 				</span>
 			</button>
 		</li>
@@ -35,7 +55,15 @@
 </ul>
 
 {#if tracks.length === 0}
-	<p class="empty">No tracks in this playlist.</p>
+	<p class="empty">
+		{#if library.selectedPlaylistId === 'favourites'}
+			No favourites yet. Tap a heart to add one.
+		{:else if library.searchQuery.trim()}
+			No tracks match your search.
+		{:else}
+			No tracks in this playlist.
+		{/if}
+	</p>
 {/if}
 
 <style>
@@ -151,7 +179,17 @@
 	.heart {
 		flex-shrink: 0;
 		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		margin: -0.4rem;
 		color: var(--text-muted);
+		cursor: pointer;
+	}
+
+	.heart.is-favourite {
+		color: #ff5c7a;
 	}
 
 	.empty {
