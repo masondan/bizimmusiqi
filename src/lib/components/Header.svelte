@@ -48,7 +48,7 @@
 <header class="header">
 	{#if !library.searchOpen}
 		<span class="logo-wrap">
-			<img class="logo" src="/logo-bizim-256.png" alt="Bizim Musiqi" />
+			<img class="logo" src="/logo-bizim-logotype.png" alt="Bizim Musiqi" />
 		</span>
 	{/if}
 
@@ -118,18 +118,15 @@
 	.logo-wrap {
 		display: flex;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		flex-shrink: 0;
-		width: 30px;
-		height: 30px;
-		border-radius: 50%;
-		overflow: hidden;
+		height: 32px;
 	}
 
 	.logo {
 		display: block;
-		width: 82%;
-		height: 82%;
+		height: 100%;
+		width: auto;
 		object-fit: contain;
 	}
 

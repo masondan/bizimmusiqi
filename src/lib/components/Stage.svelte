@@ -150,7 +150,7 @@
 	.controls {
 		display: flex;
 		align-items: center;
-		gap: 0;
+		gap: 0.5rem;
 		flex-shrink: 0;
 	}
 
@@ -174,7 +174,7 @@
 	.transport-btn.play {
 		width: 38px;
 		height: 38px;
-		margin: 0 -4px;
+		margin: 0;
 		background: var(--text);
 		color: var(--navy);
 	}
