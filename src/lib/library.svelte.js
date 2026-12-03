@@ -15,7 +15,7 @@ export const PLAYLISTS = [
 	{
 		id: classical.id,
 		title: classical.title,
-		shortLabel: 'Classical',
+		shortLabel: 'Candlelight Classical',
 		icon: 'icon-playlist-classical'
 	},
 	{ id: 'favourites', title: 'Favourites', shortLabel: 'Favourites', icon: 'icon-heart-fill' }

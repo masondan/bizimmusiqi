@@ -69,7 +69,9 @@
 			<div class="selector" bind:this={selectorEl}>
 				<button class="selector-btn" onclick={toggleMenu} aria-expanded={menuOpen}>
 					<Icon name={library.selectedPlaylist.icon} size={18} />
-					<span class="selector-label">{library.selectedPlaylist.shortLabel}</span>
+					{#if library.selectedPlaylistId === 'all' || library.selectedPlaylistId === 'favourites'}
+						<span class="selector-label">{library.selectedPlaylist.shortLabel}</span>
+					{/if}
 					<Icon name="icon-chevron-down" size={16} />
 				</button>
 

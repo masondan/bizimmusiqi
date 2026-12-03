@@ -33,42 +33,42 @@
 			</div>
 		{/if}
 	</div>
-
-	{#if player.current}
-		<div class="transport">
-			<div class="controls">
-				<button
-					class="transport-btn"
-					aria-label="Previous"
-					disabled={!player.hasPrevious}
-					onclick={() => player.previous()}
-				>
-					<Icon name="icon-skip-back" size={20} />
-				</button>
-				<button
-					class="transport-btn play"
-					aria-label={player.isPlaying ? 'Pause' : 'Play'}
-					onclick={() => player.togglePlayPause()}
-				>
-					<Icon name={player.isPlaying ? 'icon-pause' : 'icon-play'} size={22} />
-				</button>
-				<button
-					class="transport-btn"
-					aria-label="Next"
-					disabled={!player.hasNext}
-					onclick={() => player.next()}
-				>
-					<Icon name="icon-skip-forward" size={20} />
-				</button>
-			</div>
-
-			<div class="now-playing">
-				<div class="title">{player.current.title}</div>
-				<div class="added">Added {player.current.addedLabel}</div>
-			</div>
-		</div>
-	{/if}
 </div>
+
+{#if player.current}
+	<div class="transport">
+		<div class="controls">
+			<button
+				class="transport-btn"
+				aria-label="Previous"
+				disabled={!player.hasPrevious}
+				onclick={() => player.previous()}
+			>
+				<Icon name="icon-skip-back" size={20} />
+			</button>
+			<button
+				class="transport-btn play"
+				aria-label={player.isPlaying ? 'Pause' : 'Play'}
+				onclick={() => player.togglePlayPause()}
+			>
+				<Icon name={player.isPlaying ? 'icon-pause' : 'icon-play'} size={22} />
+			</button>
+			<button
+				class="transport-btn"
+				aria-label="Next"
+				disabled={!player.hasNext}
+				onclick={() => player.next()}
+			>
+				<Icon name="icon-skip-forward" size={20} />
+			</button>
+		</div>
+
+		<div class="now-playing">
+			<div class="title">{player.current.title}</div>
+			<div class="added">Added {player.current.addedLabel}</div>
+		</div>
+	</div>
+{/if}
 
 <style>
 	.stage-wrap {
@@ -132,6 +132,11 @@
 	}
 
 	.transport {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 25;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -139,6 +144,7 @@
 		background: var(--navy);
 		color: var(--text);
 		padding: 0.5rem 0.75rem;
+		padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
 	}
 
 	.controls {
