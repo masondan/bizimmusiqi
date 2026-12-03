@@ -48,40 +48,42 @@
 <div class="filter-strip">
 	<span class="count">{library.visibleTracks.length} tracks</span>
 
-	<div class="sort" bind:this={sortEl}>
-		<button class="sort-btn" onclick={toggleSortMenu} aria-expanded={sortMenuOpen}>
-			<Icon name="icon-sort" size={18} />
-			<span>Sort</span>
-			<Icon name="icon-chevron-down" size={16} />
+	<div class="controls">
+		<div class="sort" bind:this={sortEl}>
+			<button class="sort-btn" onclick={toggleSortMenu} aria-expanded={sortMenuOpen}>
+				<Icon name="icon-sort" size={18} />
+				<span>Sort</span>
+				<Icon name="icon-chevron-down" size={16} />
+			</button>
+
+			{#if sortMenuOpen}
+				<div class="menu" style="top: {menuPos.top}px; left: {menuPos.left}px;">
+					{#each SORT_OPTIONS as option (option.id)}
+						<button
+							class="menu-item"
+							class:selected={option.id === library.sortOrder}
+							onclick={() => chooseSort(option.id)}
+						>
+							<span>{option.label}</span>
+							{#if option.id === library.sortOrder}
+								<span class="tick">✓</span>
+							{/if}
+						</button>
+					{/each}
+				</div>
+			{/if}
+		</div>
+
+		<button class="action-btn" onclick={playAll}>
+			<Icon name="icon-play" size={16} />
+			<span>Play All</span>
 		</button>
 
-		{#if sortMenuOpen}
-			<div class="menu" style="top: {menuPos.top}px; left: {menuPos.left}px;">
-				{#each SORT_OPTIONS as option (option.id)}
-					<button
-						class="menu-item"
-						class:selected={option.id === library.sortOrder}
-						onclick={() => chooseSort(option.id)}
-					>
-						<span>{option.label}</span>
-						{#if option.id === library.sortOrder}
-							<span class="tick">✓</span>
-						{/if}
-					</button>
-				{/each}
-			</div>
-		{/if}
+		<button class="action-btn" onclick={playShuffled}>
+			<Icon name="icon-shuffle" size={16} />
+			<span>Shuffle</span>
+		</button>
 	</div>
-
-	<button class="action-btn" onclick={playAll}>
-		<Icon name="icon-play" size={16} />
-		<span>Play All</span>
-	</button>
-
-	<button class="action-btn" onclick={playShuffled}>
-		<Icon name="icon-shuffle" size={16} />
-		<span>Shuffle</span>
-	</button>
 </div>
 
 <style>
@@ -98,6 +100,14 @@
 		font-size: 0.8rem;
 		color: var(--text-muted);
 		white-space: nowrap;
+		flex-shrink: 0;
+	}
+
+	.controls {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-left: auto;
 		flex-shrink: 0;
 	}
 
