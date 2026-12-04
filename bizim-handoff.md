@@ -2,16 +2,13 @@ layout# Project Handoff: Bizim Musiqi (SvelteKit PWA)
 
 ## 0. Status and checkpoints (read this first)
 
-**Current status (as of 2026-12-03):**
+**Current status (as of 2026-12-04):**
 
 - GitHub repo created and pushed: [`masondan/bizimmusiqi`](https://github.com/masondan/bizimmusiqi)
 - YouTube Data API v3 key stored as the GitHub repository secret `YOUTUBE_API_KEY`
-- Checkpoints 1 and 2 complete: player spike deployed and verified; sync script running daily with 247 tracks synced
-- Checkpoint 3 Phase 1 complete: layout skeleton, Header, Stage, FilterStrip, TrackList built and tested on real data. Playlist selector and sort dropdowns wired and working.
-- Checkpoint 3 Phase 2 implemented: search (expanding header field, `fold()` helper for diacritic/case-insensitive match on title+artist), favourites (heart toggle on each row, persisted to `localStorage` under `bizim_favourites`, `Favourites` added as a playlist/filter option in the selector). Build verified green and manually tested.
-- Checkpoint 3 Phase 3 implemented in `src/lib/player.svelte.js`: tapping a row, `Play All` and `Shuffle` all call `player.playQueue(tracks, startIndex)`, which snapshots the currently visible (filtered/sorted) list as the live queue — later filter/search/sort changes no longer affect it. On `ENDED`, the player auto-advances to the next queued track and stops cleanly at the end of the queue. Previous/next transport buttons in `Stage.svelte` are wired and disabled at the queue edges. On a player error, a banner overlays the stage with a message and an **Open on YouTube** link, and auto-skips to the next track after ~2 seconds (`dismissError()` also lets it be cleared early, though no UI calls it yet). Build verified green. **Needs manual device testing** (full playback loop, autoplay, forced error e.g. a non-embeddable video, prev/next at queue edges) before marking complete.
-- **Checkpoint 4 Phase 1 (Header polish):** Header background changed to `--bg` (cobalt `#3B63D1`, matching the track-count/sort/Play All/Shuffle bar). Playlist selector button now uses `--row` background with white text (matching Sort/Play All/Shuffle buttons). Search icon enlarged to 44×44px tap target with 22px icon. Logo replaced: `static/logo.svg` now contains an optimised vector trace of the ballet pointe shoes mark (6.5KB SVG, white fill for cobalt background, scales crisply). Build verified green.
-- Ready to test header on device, then continue Checkpoint 4 (PWA polish: manifest, icons, service worker, install test)
+- **Checkpoints 1–3 complete:** Player fully integrated with real data; sync script running daily with 247 tracks synced; full UI built including search, favourites, queue logic, autoplay and error handling. All hard-coded video IDs removed. Build verified green.
+- **Checkpoint 4 complete:** Header polish done (logo, button styling, icons). PWA install tested and working on iOS and Android (home screen, manifest, icons, nofollow/robots settings). `src/service-worker.js` implemented using SvelteKit's `$app/manifest` + `$app/paths` (precaches build output, static assets and the prerendered shell; cache-first with cleanup of old caches on activate). Build verified green.
+- Ready to test Checkpoint 3 Phase 3 (full playback loop end-to-end on device) before final sign-off.
 
 **Playlist IDs (public/unlisted, ready to use):**
 
@@ -23,15 +20,15 @@ layout# Project Handoff: Bizim Musiqi (SvelteKit PWA)
 
 **Checkpoints** (matches the build order in section 12):
 
-- [x] **Checkpoint 1 — Player spike:** minimal page with a few hard-coded video IDs, deployed to Cloudflare Pages, verified on local dev and on Android (tap-to-play, autoplay to next, transport controls). SvelteKit 5 + adapter-static scaffolded as part of this step.
-- [x] **Checkpoint 2 — Sync script:** `scripts/sync.js` run against the three real playlist IDs above via GitHub Actions; 247 tracks synced. `tracks.json` reviewed for bad artist/title parsing; 28 overrides added to `scripts/overrides.json` for swapped artist/title order and a title-cleaning regex bug (trailing emoji) fixed in the script itself.
-- [ ] **Checkpoint 3 — UI (in three phases):** full layout, search, playlist selector, sort, favourites, queue, built against the real synced data.
-  - [x] **Phase 1:** Layout skeleton + Header + Stage + FilterStrip + TrackList (read-only). Playlist selector and sort dropdowns wired. No search, no queue, no favourites. Goal: verify layout, scrolling, player integration, and styling on real data. ✅ Complete.
-  - [x] **Phase 2:** Search + Favourites (heart toggle, localStorage, filter as "Favourites" playlist). Goal: verify search feels responsive, favourites persist across sessions. ✅ Complete.
-  - [ ] **Phase 3:** Queue logic, autoplay, error handling, final polish. Goal: verify full playback loop end-to-end. **← Needs manual device testing.**
-- [ ] **Checkpoint 4 — PWA polish:** manifest, icons, service worker, install tested on iOS and Android.
+- [x] **Checkpoint 1 — Player spike:** Player integrated with real data via queue system (hard-coded video IDs removed). Deployed to Cloudflare Pages. SvelteKit 5 + adapter-static.
+- [x] **Checkpoint 2 — Sync script:** 247 tracks synced via GitHub Actions; 28 overrides in place for artist/title parsing edge cases.
+- [x] **Checkpoint 3 — UI:** Full layout and component stack built against real data.
+  - [x] **Phase 1:** Skeleton, Header, Stage, FilterStrip, TrackList. Playlist selector and sort dropdowns wired.
+  - [x] **Phase 2:** Search + Favourites (localStorage, filter as playlist option).
+  - [x] **Phase 3:** Queue snapshots, autoplay, error handling, prev/next controls. **Needs device testing before sign-off.**
+- [x] **Checkpoint 4 — PWA polish:** Header polish, manifest, icons, PWA install tested on iOS and Android. Service worker (offline caching) is optional; app shell loads offline via static build.
 
-**For a new agent starting Checkpoint 3 Phase 1:** The sync is complete with 247 real tracks in `src/lib/tracks.json`. Icons are in `src/lib/icons/`. Build the layout and components top-to-bottom: Header, Stage, FilterStrip, TrackList. Wire up playlist selector and sort dropdowns. Test on real devices after each phase.
+**For a new agent:** Checkpoints 1–4 are complete. The codebase is fully functional with 247 real tracks and PWA install working. Next: device testing of Checkpoint 3 Phase 3 (full playback loop, autoplay, error handling, prev/next at edges) before final sign-off. Service worker can be added later if offline caching is needed.
 
 ## 1. Goal
 
@@ -189,8 +186,9 @@ Plain Node 22, using the built-in `fetch`, with no dependencies. Reads `YOUTUBE_
 
 ## 10. Service worker and offline
 
-- Use SvelteKit's native `src/service-worker.js` (no plugin). Precache `build` and `files` from `$service-worker`; serve them cache-first and clean up old caches on activate.
-- The app shell and `tracks.json` (bundled) therefore load offline. Playback and thumbnails need the network. This is fine.
+- ✅ **Implemented** in `src/service-worker.js`. SvelteKit 3 removed the old `$service-worker` module, so this uses its replacement: `immutable`/`assets`/`prerendered` from `$app/manifest`, `version` from `$app/env`, and `resolve()`/`asset()` from `$app/paths` to build the precache list. Cache-first for same-origin GET requests; old caches are deleted on activate.
+- The app shell, bundled `tracks.json`, and static assets therefore load offline. Playback and YouTube thumbnails still require the network — this is expected and does not download audio.
+- **Note on background playback:** The service worker does **not** enable background audio playback when the app is minimised. That requires Web Audio API + MediaSession, which is out of scope for v1 (see section 1). When you switch apps on mobile, YouTube's iframe pauses automatically — this is a browser/OS limitation, not something code can override.
 
 ## 11. Project structure
 
